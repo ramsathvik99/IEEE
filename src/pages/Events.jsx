@@ -10,7 +10,7 @@ const Events = () => {
       description: 'Join us for an intense 48-hour coding marathon where innovation meets competition. Build groundbreaking solutions, collaborate with brilliant minds, and compete for amazing prizes.',
       path: '/hackathon',
       icon: Code,
-      image: 'https://picsum.photos/seed/hackathon/400/300',
+      image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=1200',
       features: ['48 Hours', 'Team Competition', 'Prize Pool', 'Mentorship']
     },
     {
@@ -19,7 +19,7 @@ const Events = () => {
       description: 'Experience the ultimate convergence of technology and creativity. Featuring cutting-edge workshops, exhibitions, and competitions showcasing the latest innovations.',
       path: '/techfest',
       icon: Trophy,
-      image: 'https://picsum.photos/seed/techfest/400/300',
+      image: 'https://images.unsplash.com/photo-1540575861501-7cf05a4b125a?auto=format&fit=crop&q=80&w=1200',
       features: ['Multiple Events', 'Workshops', 'Exhibitions', 'Networking']
     },
     {
@@ -28,78 +28,42 @@ const Events = () => {
       description: 'Enhance your skills with hands-on learning sessions led by industry experts. From blockchain to AI, master the technologies shaping our future.',
       path: '/workshop',
       icon: Users,
-      image: 'https://picsum.photos/seed/workshop/400/300',
+      image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=1200',
       features: ['Expert Led', 'Hands-on', 'Certificate', 'Small Groups']
     }
   ];
 
   return (
-    <div className="bg-ieee-light text-ieee-deep min-h-screen">
+    <div className="bg-[var(--bg-darkest)] text-[var(--text-ice)] min-h-screen">
       {/* Hero Section */}
-      <section className="relative py-20 px-6 overflow-hidden bg-ieee-light border-b border-ieee-deep/10">
-        <div className="container mx-auto max-w-6xl relative z-10">
+      <section className="relative py-24 md:py-32 px-6 overflow-hidden">
+        <div className="absolute inset-0 z-0 pointer-events-none opacity-20">
+          <div className="absolute top-0 right-0 w-[40rem] h-[40rem] bg-[var(--primary)] rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2" />
+        </div>
+
+        <div className="container mx-auto max-w-6xl relative z-10 pt-16">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-center"
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.1 }}
-              className="inline-block px-4 py-1.5 bg-ieee-beige border border-ieee-deep/15 rounded-full text-[10px] font-semibold tracking-[0.2em] text-ieee-bright uppercase mb-8"
-            >
-              IEEE SRM AP 24'
-            </motion.div>
+            <div className="section-label mb-8">Events</div>
             
-            <motion.h1 
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-5xl md:text-7xl font-semibold text-ieee-deep mb-6 tracking-tighter"
-            >
-              Events at IEEE
-            </motion.h1>
+            <h1 className="headline-display mb-10">
+              Our<span className="word-cyan italic"> Events</span>
+            </h1>
             
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="text-xl text-[#56627a] max-w-3xl mx-auto font-light leading-relaxed mb-12"
-            >
-              Discover our diverse range of events designed to inspire, challenge, and empower the next generation of innovators and engineers.
-            </motion.p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Overview Section */}
-      <section className="py-20 px-6 bg-white">
-        <div className="container mx-auto max-w-6xl">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl font-semibold text-ieee-deep mb-8 uppercase tracking-[0.16em]">
-              Our Event Portfolio
-            </h2>
-            <div className="w-20 h-1 bg-ieee-bright mx-auto mb-10 rounded-full" />
-            <p className="text-lg text-[#55627c] max-w-4xl mx-auto font-medium leading-[1.8]">
-              From competitive hackathons to skill-building workshops, our events cater to every aspect of technological innovation and personal development.
-              Each event is carefully crafted to provide maximum value, learning opportunities, and networking possibilities.
+            <p className="text-[18px] md:text-[22px] font-bold text-[var(--text-secondary-c)] max-w-[600px] leading-snug mb-16 border-l-4 border-[var(--primary)] pl-6">
+              Discover our diverse range of activations designed to empower the next generation of innovators at SRM AP.
             </p>
           </motion.div>
         </div>
       </section>
 
       {/* Events Grid */}
-      <section className="py-20 px-6 bg-ieee-light">
+      <section className="py-20 px-6 bg-[var(--bg-dark)] border-t border-[var(--border-mid)]">
         <div className="container mx-auto max-w-7xl">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="technical-grid">
             {eventsData.map((event, index) => {
               const Icon = event.icon;
               return (
@@ -109,52 +73,48 @@ const Events = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1, duration: 0.8 }}
-                  className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden border border-ieee-deep/10"
+                  className="indexed-card group"
                 >
+                  <span className="card-num">0{index + 1}</span>
+                  
                   {/* Image */}
-                  <div className="relative h-48 overflow-hidden">
+                  <div className="relative h-64 overflow-hidden">
                     <img
                       src={event.image}
                       alt={event.title}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      className="w-full h-full object-cover card-image"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    <div className="card-overlay" />
+                    <div className="absolute bottom-6 left-6 z-10 flex flex-wrap gap-2">
+                       {event.features.slice(0, 2).map((f, i) => (
+                         <span key={i} className="badge-event">{f}</span>
+                       ))}
+                    </div>
                   </div>
 
                   {/* Content */}
-                  <div className="p-8">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="w-12 h-12 bg-ieee-cyan/10 rounded-full flex items-center justify-center">
-                        <Icon className="w-6 h-6 text-ieee-cyan" />
+                  <div className="p-8 bg-[var(--bg-card)] flex flex-col justify-between h-[360px] border-t border-[var(--border-mid)]">
+                    <div>
+                      <div className="flex items-center gap-4 mb-6">
+                        <div className="p-3 bg-[var(--bg-darkest)] border border-[var(--border-mid)]">
+                          <Icon size={20} className="text-[var(--primary)]" />
+                        </div>
+                        <h3 className="font-display text-[26px] font-black text-[var(--text-ice)]">
+                          {event.title}
+                        </h3>
                       </div>
-                      <h3 className="text-2xl font-semibold text-ieee-deep">
-                        {event.title}
-                      </h3>
+
+                      <p className="text-[16px] font-medium text-[var(--text-secondary-c)] leading-relaxed mb-8">
+                        {event.description}
+                      </p>
                     </div>
 
-                    <p className="text-[#55627c] font-medium leading-relaxed mb-6 line-clamp-3">
-                      {event.description}
-                    </p>
-
-                    {/* Features */}
-                    <div className="flex flex-wrap gap-2 mb-6">
-                      {event.features.map((feature, featureIndex) => (
-                        <span
-                          key={featureIndex}
-                          className="px-3 py-1 bg-ieee-beige/50 text-ieee-deep text-xs font-medium rounded-full"
-                        >
-                          {feature}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* Explore Button */}
                     <Link
                       to={event.path}
-                      className="inline-flex items-center gap-2 bg-ieee-cyan text-white px-6 py-3 rounded-full font-semibold uppercase tracking-[0.1em] transition-all duration-300 hover:bg-ieee-bright hover:scale-105 hover:shadow-lg"
+                      className="bg-[var(--primary)] hover:bg-[var(--accent-gold)] text-[var(--bg-darkest)] px-8 py-4 text-[14px] font-bold transition-all uppercase tracking-widest w-full inline-flex items-center justify-center gap-3"
                     >
-                      Explore
-                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                      Explore Activation
+                      <ArrowRight size={18} />
                     </Link>
                   </div>
                 </motion.div>
@@ -164,38 +124,27 @@ const Events = () => {
         </div>
       </section>
 
-      {/* Call to Action */}
-      <section className="py-20 px-6 bg-ieee-deep text-white">
-        <div className="container mx-auto max-w-4xl text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <h2 className="text-4xl font-semibold mb-8 uppercase tracking-[0.16em]">
-              Ready to Join?
-            </h2>
-            <div className="w-20 h-1 bg-ieee-cyan mx-auto mb-10 rounded-full" />
-            <p className="text-xl text-ieee-beige/80 font-light leading-relaxed mb-12">
-              Whether you're a participant, volunteer, or sponsor, there's a place for you in our vibrant tech community.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                to="/hackathon"
-                className="bg-ieee-cyan text-ieee-deep px-8 py-4 rounded-full font-bold uppercase tracking-[0.1em] transition-all duration-300 hover:bg-white hover:scale-105 hover:shadow-xl"
-              >
-                Register for Events
-              </Link>
-              <Link
-                to="/join"
-                className="border border-ieee-cyan text-ieee-cyan px-8 py-4 rounded-full font-bold uppercase tracking-[0.1em] transition-all duration-300 hover:bg-ieee-cyan hover:text-ieee-deep hover:scale-105"
-              >
-                Join IEEE
-              </Link>
-            </div>
-          </motion.div>
+      {/* Overview/CTA Row */}
+      <section className="py-32 px-6 bg-[var(--bg-darkest)] border-t border-[var(--border-mid)]">
+        <div className="container mx-auto max-w-7xl">
+           <div className="flat-row">
+             <div className="flat-row-key">Mission</div>
+             <div className="flat-row-value">
+               <h3 className="headline-display text-[clamp(32px,4vw,64px)] mb-8 truncate max-w-full">Empowering Global Innovation.</h3>
+               <p className="text-[18px] text-[var(--text-secondary-c)] font-medium max-w-2xl leading-relaxed mb-10">
+                 Whether you're a participant, volunteer, or sponsor, there's a place for you in our vibrant tech community.
+                 We host 65+ activations annually to foster excellence.
+               </p>
+               <div className="flex flex-col sm:flex-row gap-6">
+                 <Link to="/join" className="bg-[var(--primary)] text-[var(--bg-darkest)] hover:bg-[var(--accent-gold)] px-10 py-4 text-[14px] font-bold transition-all uppercase tracking-widest text-center">
+                   Join IEEE
+                 </Link>
+                 <Link to="/about" className="border-2 border-[var(--border-mid)] text-[var(--text-ice)] hover:border-[var(--primary)] px-10 py-4 text-[14px] font-bold transition-all uppercase tracking-widest text-center">
+                   Learn More
+                 </Link>
+               </div>
+             </div>
+           </div>
         </div>
       </section>
     </div>

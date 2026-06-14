@@ -26,23 +26,25 @@ const GalleryCard = ({ item, onClick, index }) => {
          transition: { duration: 0.3 } 
       }}
       onClick={() => onClick(item)}
-      className="bg-white p-3 rounded-card shadow-[0_4px_20px_rgba(0,0,0,0.05)] cursor-pointer group hover:shadow-[0_20px_50px_rgba(0,194,255,0.2)] transition-all duration-500"
+      className="indexed-card p-4 cursor-pointer group transition-all duration-500"
     >
-      <div className="relative aspect-[4/3] rounded-[16px] overflow-hidden mb-6">
+      <div className="relative aspect-[4/3] overflow-hidden mb-6">
         <img 
           src={item.image_url} 
           alt={item.title} 
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0"
           loading="lazy"
         />
-        <div className="absolute inset-0 bg-ieee-dark/0 group-hover:bg-ieee-dark/10 transition-colors duration-500" />
+        <div className="absolute top-4 left-4 z-10">
+          <span className="font-mono text-[10px] text-white/60 tracking-widest backdrop-blur-sm bg-black/20 px-2 py-1 rounded">{String(index + 1).padStart(2, '0')}</span>
+        </div>
       </div>
       
       <div className="px-2 pb-2">
-        <h4 className="text-lg font-black text-ieee-dark mb-2 tracking-tight line-clamp-1 group-hover:text-ieee-bright transition-colors">
+        <h4 className="text-editorial text-xl text-blue-50 mb-2 leading-none group-hover:text-[#40B2D6] transition-colors uppercase italic">
           {item.title}
         </h4>
-        <p className="text-[12px] text-slate-500 leading-relaxed line-clamp-2">
+        <p className="text-body-loose text-xs line-clamp-2">
           {item.description}
         </p>
       </div>

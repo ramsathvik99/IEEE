@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Search, Bookmark, ChevronDown, ArrowLeft, User, Clock, Calendar } from 'lucide-react';
+import { Search, Bookmark, ChevronDown, ArrowLeft } from 'lucide-react';
 
 const Blog = () => {
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -114,40 +114,35 @@ const Blog = () => {
     visible: {
       y: 0,
       opacity: 1,
-      transition: {
-        duration: 0.5
-      }
+      transition: { duration: 0.5 }
     }
   };
 
   return (
-    <div className="min-h-screen text-slate-800 overflow-x-hidden bg-[#f8faf7] relative z-10">
+    <div className="min-h-screen text-[var(--text-ice)] overflow-x-hidden bg-[var(--bg-darkest)] relative z-10">
       {/* Hero Section */}
       <motion.section 
-        className="relative min-h-[70vh] flex items-center pt-24 pb-12 overflow-hidden"
+        className="relative min-h-[70vh] flex items-center pt-24 pb-12 overflow-hidden border-b border-[var(--border-mid)] bg-[var(--bg-dark)]"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8 }}
       >
         <div className="container mx-auto px-6 relative z-10">
           <motion.div 
-            className="max-w-4xl space-y-8"
+            className="max-w-5xl space-y-8"
             variants={containerVariants}
             initial="hidden"
             animate="visible"
           >
             <motion.div className="space-y-4" variants={itemVariants}>
-              <h2 className="text-cyan-600 font-bold uppercase tracking-[0.3em] text-xs flex items-center gap-3">
-                <span className="w-12 h-[1px] bg-cyan-600"></span> IEEE Insights
-              </h2>
-              <h1 className="text-6xl md:text-9xl font-black leading-[0.85] tracking-tighter">
-                Engineering.<br />
-                Research.<br />
-                <span className="text-cyan-600 bg-gradient-to-r from-cyan-600 to-blue-700 bg-clip-text text-transparent">Innovation.</span>
+              <div className="section-label mb-8">Editorial</div>
+              <h1 className="headline-display mb-12">
+                Voices of <br />
+                <span className="text-[var(--primary)] italic">Technology.</span>
               </h1>
             </motion.div>
             <motion.p 
-              className="text-xl md:text-2xl text-slate-600 max-w-2xl leading-relaxed font-medium"
+              className="text-[18px] md:text-[22px] text-[var(--text-secondary-c)] max-w-2xl leading-snug font-bold border-l-4 border-[var(--primary)] pl-6"
               variants={itemVariants}
             >
               Exploring the frontiers of technology through technical perspectives from IEEE SRM AP's brightest minds.
@@ -158,11 +153,11 @@ const Blog = () => {
             >
               <button 
                 onClick={() => document.getElementById('featured-section').scrollIntoView({ behavior: 'smooth' })}
-                className="px-10 py-5 bg-cyan-600 hover:bg-cyan-700 text-white font-black rounded-2xl transition-all shadow-[0_0_30px_rgba(6,182,212,0.4)] hover:scale-105 active:scale-95"
+                className="bg-[var(--primary)] text-[var(--bg-darkest)] hover:bg-[var(--accent-gold)] px-10 py-5 text-[14px] font-bold uppercase tracking-widest transition-all"
               >
                 Browse Articles
               </button>
-              <button className="px-10 py-5 bg-slate-200 hover:bg-slate-300 text-slate-800 font-black rounded-2xl border border-slate-300 transition-all hover:scale-105 active:scale-95">
+              <button className="border-2 border-[var(--border-mid)] text-[var(--text-ice)] hover:border-[var(--primary)] px-10 py-5 text-[14px] font-bold uppercase tracking-widest transition-all">
                 Submit Article
               </button>
             </motion.div>
@@ -170,8 +165,8 @@ const Blog = () => {
         </div>
         
         {/* Scroll Indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
-          <a href="#featured-section" className="text-slate-600 hover:text-cyan-600 transition-colors">
+        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-60">
+          <a href="#featured-section" className="text-[var(--text-muted-c)] hover:text-[var(--primary)] transition-colors">
             <ChevronDown className="w-8 h-8" />
           </a>
         </div>
@@ -181,43 +176,43 @@ const Blog = () => {
       {featuredPost && (
         <motion.section 
           id="featured-section" 
-          className="py-20 relative z-20"
+          className="py-20 relative z-20 bg-[var(--bg-darkest)]"
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
           <div className="container mx-auto px-6">
-            <div className="relative group rounded-[3rem] overflow-hidden min-h-[600px] flex items-end border border-white/5 shadow-2xl">
+            <div className="relative group overflow-hidden min-h-[600px] flex items-end border border-[var(--border-mid)] bg-[var(--bg-card)]">
               <div className="absolute inset-0">
                 <img 
                   src={featuredPost.image} 
                   alt={featuredPost.title} 
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[2000ms]" 
+                  className="w-full h-full object-cover grayscale transition-transform duration-[2000ms] group-hover:scale-105 group-hover:grayscale-0" 
                 />
               </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-[#f8faf7] via-[#f8faf7]/90 to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-darkest)] via-[var(--bg-darkest)]/80 to-transparent"></div>
               
               <div className="relative p-10 md:p-20 max-w-4xl space-y-6">
-                <span className="px-5 py-2 bg-cyan-600/20 backdrop-blur-xl text-cyan-700 rounded-full text-[10px] font-black uppercase tracking-widest border border-cyan-600/30">
-                  Featured Research
+                <span className="badge-event violet mb-4 block w-fit">
+                  Featured Article
                 </span>
-                <h2 className="text-4xl md:text-7xl font-black leading-tight text-slate-800 group-hover:text-cyan-700 transition-colors drop-shadow-2xl">
+                <h2 className="font-display font-black text-[clamp(40px,5vw,72px)] text-[var(--text-ice)] group-hover:text-[var(--primary)] transition-colors uppercase leading-[1.0] mb-6">
                   {featuredPost.title}
                 </h2>
-                <p className="text-xl text-slate-600 line-clamp-2 max-w-2xl font-medium leading-relaxed">
+                <p className="text-[18px] text-[var(--text-secondary-c)] font-medium max-w-2xl leading-relaxed mb-8">
                   {featuredPost.excerpt}
                 </p>
-                <div className="flex flex-wrap items-center justify-between gap-8 pt-8 border-t border-slate-300">
+                <div className="flex flex-wrap items-center justify-between gap-8 pt-8 border-t border-[var(--border-mid)]">
                   <div className="flex items-center gap-4 text-left">
-                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-600 to-blue-700 flex items-center justify-center font-black text-white text-xl shadow-lg border border-white/20">
+                    <div className="w-14 h-14 bg-[var(--bg-darkest)] border border-[var(--border-primary)] flex items-center justify-center font-black text-[var(--primary)] text-2xl">
                       {featuredPost.author.charAt(0)}
                     </div>
                     <div>
-                      <h4 className="font-bold text-slate-800 text-lg">{featuredPost.author}</h4>
-                      <div className="flex items-center gap-3 text-[10px] text-slate-600 font-black uppercase tracking-widest">
+                      <h4 className="font-bold text-[var(--text-ice)] text-[16px]">{featuredPost.author}</h4>
+                      <div style={{ fontFamily: 'Chivo Mono' }} className="flex items-center gap-3 text-[12px] font-bold text-[var(--text-muted-c)] uppercase tracking-widest mt-1">
                         <span>{featuredPost.date}</span>
-                        <span className="w-1 h-1 rounded-full bg-cyan-600/50"></span>
+                        <span className="w-1 h-1 rounded-full bg-[var(--primary)]"></span>
                         <span>{featuredPost.readTime}</span>
                       </div>
                     </div>
@@ -227,7 +222,7 @@ const Blog = () => {
                       setSelectedPost(featuredPost);
                       setShowArticleDetail(true);
                     }}
-                    className="px-10 py-5 bg-cyan-600 text-white font-black rounded-2xl hover:bg-cyan-700 transition-all hover:scale-105 shadow-xl"
+                    className="bg-[var(--primary)] text-[var(--bg-darkest)] px-8 py-4 text-[14px] font-bold uppercase tracking-widest hover:bg-[var(--accent-gold)] transition-all"
                   >
                     Read Full Article
                   </button>
@@ -239,7 +234,7 @@ const Blog = () => {
       )}
 
       {/* Category Navigation */}
-      <nav className="sticky top-16 z-40 bg-white/80 backdrop-blur-2xl border-y border-slate-200 shadow-xl">
+      <nav className="sticky top-16 z-40 bg-[var(--bg-darkest)] border-y border-[var(--border-mid)]">
         <div className="container mx-auto px-6">
           <div className="flex items-center justify-between py-2 overflow-x-auto">
             <div className="flex items-center gap-8">
@@ -247,8 +242,9 @@ const Blog = () => {
                 <button
                   key={category.id}
                   onClick={() => setSelectedCategory(category.id)}
-                  className={`py-6 whitespace-nowrap text-sm font-black tracking-widest uppercase transition-all hover:text-cyan-700 ${
-                    selectedCategory === category.id ? 'text-cyan-700' : 'text-slate-500'
+                  style={{ fontFamily: 'Chivo Mono' }}
+                  className={`py-6 whitespace-nowrap text-[12px] font-bold tracking-widest uppercase transition-all hover:text-[var(--primary)] ${
+                    selectedCategory === category.id ? 'text-[var(--primary)] border-b-2 border-[var(--primary)]' : 'text-[var(--text-muted-c)] border-b-2 border-transparent'
                   }`}
                 >
                   {category.name}
@@ -260,31 +256,31 @@ const Blog = () => {
       </nav>
 
       {/* Main Feed */}
-      <div className="container mx-auto px-6 pt-20">
+      <div className="container mx-auto px-6 pt-20 pb-32">
         {/* Smart Filter Bar */}
-        <div className="bg-white/90 backdrop-blur-xl border border-slate-200 p-6 rounded-[2.5rem] mb-20 shadow-2xl">
+        <div className="bg-[var(--bg-card)] border border-[var(--border-mid)] p-6 mb-20">
           <div className="flex flex-col lg:flex-row items-center gap-8">
-            <div className="relative flex-1 group">
-              <Search className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-cyan-700 transition-colors w-5 h-5" />
+            <div className="relative flex-1 group w-full">
+              <Search className="absolute left-6 top-1/2 -translate-y-1/2 text-[var(--text-muted-c)] group-focus-within:text-[var(--primary)] transition-colors w-6 h-6" />
               <input 
                 type="text" 
-                placeholder="Search technical articles, research papers..."
+                placeholder="Search technical articles..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-16 pr-6 py-5 bg-slate-50 border border-slate-300 rounded-2xl focus:ring-2 focus:ring-cyan-600 outline-none transition-all placeholder:text-slate-500 font-bold text-slate-800"
+                className="w-full pl-16 pr-6 py-5 bg-[var(--bg-darkest)] border border-[var(--border-mid)] focus:border-[var(--primary)] outline-none transition-all placeholder:text-[var(--text-muted-c)] font-bold text-[16px] text-[var(--text-ice)]"
               />
             </div>
             <div className="flex flex-wrap items-center gap-4">
-              <div className="flex items-center bg-slate-50 border border-slate-300 rounded-2xl overflow-hidden">
-                <span className="pl-6 pr-2 text-xs font-black text-slate-600 uppercase tracking-widest">Sort:</span>
+              <div className="flex items-center bg-[var(--bg-darkest)] border border-[var(--border-mid)] overflow-hidden">
+                <span style={{ fontFamily: 'Chivo Mono' }} className="pl-6 pr-2 text-[12px] font-bold text-[var(--text-muted-c)] uppercase tracking-widest">Sort:</span>
                 <select 
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="bg-transparent px-4 py-5 text-sm font-black text-slate-800 outline-none cursor-pointer hover:text-cyan-700 transition-colors"
+                  className="bg-transparent px-4 py-5 text-[14px] font-bold text-[var(--text-ice)] outline-none cursor-pointer hover:text-[var(--primary)] transition-colors uppercase"
                 >
-                  <option value="latest">Latest</option>
-                  <option value="popular">Popular</option>
-                  <option value="trending">Trending</option>
+                  <option value="latest" className="bg-[var(--bg-card)]">Latest</option>
+                  <option value="popular" className="bg-[var(--bg-card)]">Popular</option>
+                  <option value="trending" className="bg-[var(--bg-card)]">Trending</option>
                 </select>
               </div>
             </div>
@@ -293,7 +289,7 @@ const Blog = () => {
 
         {/* Article Grid */}
         <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 gap-10"
+          className="technical-grid"
           variants={containerVariants}
           initial="hidden"
           animate="visible"
@@ -301,38 +297,37 @@ const Blog = () => {
           {filteredPosts.filter(post => !post.featured).slice(0, visiblePosts).map((post, index) => (
             <motion.article
               key={post.id}
-              className="group relative bg-white border border-slate-200 rounded-[2.5rem] overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl"
+              className="group solid-card p-0 flex flex-col"
               variants={itemVariants}
-              whileHover={{ y: -8 }}
             >
-              <div className="relative aspect-[16/10] overflow-hidden">
+              <div className="relative aspect-[16/10] overflow-hidden border-b border-[var(--border-mid)]">
                 <img 
                   src={post.image} 
                   alt={post.title} 
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
+                  className="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-105 group-hover:grayscale-0" 
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent opacity-60"></div>
-                <span className="absolute top-6 left-6 px-4 py-1.5 bg-cyan-600/20 backdrop-blur-xl text-cyan-700 rounded-full text-[10px] font-black uppercase tracking-[0.2em] border border-cyan-600/30">
+                <span className="absolute top-6 left-6 font-mono text-[11px] font-bold uppercase tracking-widest px-3 py-1 bg-[var(--bg-darkest)] border border-[var(--border-primary)] text-[var(--primary)]">
                   {categories.find(cat => cat.id === post.category)?.name}
                 </span>
-                <button className="absolute top-6 right-6 w-10 h-10 bg-white/90 backdrop-blur-xl rounded-full flex items-center justify-center text-slate-600 hover:text-cyan-700 transition-all active:scale-90 shadow-lg">
-                  <Bookmark className="w-4 h-4" />
+                <button className="absolute top-6 right-6 w-10 h-10 bg-[var(--bg-darkest)] border border-[var(--border-mid)] flex items-center justify-center text-[var(--text-muted-c)] hover:text-[var(--primary)] hover:border-[var(--primary)] transition-all">
+                  <Bookmark className="w-5 h-5" />
                 </button>
               </div>
               
-              <div className="p-8 space-y-6">
+              <div className="p-8 space-y-6 flex-1 flex flex-col justify-between">
                 <div className="space-y-4">
-                  <h3 className="text-2xl font-black leading-tight text-slate-800 group-hover:text-cyan-700 transition-colors">
+                  <h3 className="font-display font-black text-[24px] text-[var(--text-ice)] group-hover:text-[var(--primary)] transition-colors uppercase leading-tight mb-4">
                     {post.title}
                   </h3>
-                  <p className="text-slate-600 line-clamp-3 leading-relaxed">
+                  <p className="text-[16px] font-medium text-[var(--text-secondary-c)] line-clamp-3 leading-relaxed">
                     {post.excerpt}
                   </p>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-2 pt-2">
                     {post.tags.map((tag, tagIndex) => (
                       <span 
                         key={tagIndex}
-                        className="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-medium rounded-full hover:bg-cyan-100 hover:text-cyan-700 transition-colors"
+                        style={{ fontFamily: 'Chivo Mono' }}
+                        className="px-3 py-1 bg-[var(--bg-darkest)] border border-[var(--border-mid)] text-[var(--text-muted-c)] text-[11px] font-bold uppercase tracking-widest hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors"
                       >
                         {tag}
                       </span>
@@ -340,16 +335,16 @@ const Blog = () => {
                   </div>
                 </div>
                 
-                <div className="flex items-center justify-between pt-6 border-t border-slate-200">
+                <div className="flex items-center justify-between pt-6 border-t border-[var(--border-mid)]">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-600 to-blue-700 flex items-center justify-center font-black text-white text-sm shadow-lg">
+                    <div className="w-10 h-10 bg-[var(--bg-darkest)] border border-[var(--border-mid)] flex items-center justify-center font-black text-[var(--primary)] text-lg">
                       {post.author.charAt(0)}
                     </div>
                     <div>
-                      <h4 className="font-bold text-slate-800 text-sm">{post.author}</h4>
-                      <div className="flex items-center gap-2 text-[10px] text-slate-600 font-black uppercase tracking-widest">
+                      <h4 className="font-bold text-[var(--text-ice)] text-[14px]">{post.author}</h4>
+                      <div style={{ fontFamily: 'Chivo Mono' }} className="flex items-center gap-2 text-[11px] font-bold text-[var(--text-muted-c)] uppercase tracking-widest mt-1">
                         <span>{post.date}</span>
-                        <span className="w-1 h-1 rounded-full bg-cyan-600/50"></span>
+                        <span className="w-1 h-1 rounded-full bg-[var(--primary)]"></span>
                         <span>{post.readTime}</span>
                       </div>
                     </div>
@@ -359,7 +354,7 @@ const Blog = () => {
                       setSelectedPost(post);
                       setShowArticleDetail(true);
                     }}
-                    className="text-cyan-700 hover:text-cyan-600 font-black text-sm uppercase tracking-widest transition-colors bg-cyan-50 px-4 py-2 rounded-xl hover:bg-cyan-100"
+                    className="text-[var(--primary)] hover:text-[var(--accent-gold)] uppercase tracking-widest font-bold text-[12px]"
                   >
                     Read More
                   </button>
@@ -374,7 +369,7 @@ const Blog = () => {
           <div className="flex justify-center mt-16">
             <button 
               onClick={() => setVisiblePosts(prev => prev + postsPerPage)}
-              className="px-12 py-5 bg-cyan-600 hover:bg-cyan-700 text-white font-black rounded-2xl transition-all hover:scale-105 shadow-xl"
+              className="bg-[var(--primary)] text-[var(--bg-darkest)] hover:bg-[var(--accent-gold)] px-12 py-5 text-[14px] font-bold uppercase tracking-widest transition-all"
             >
               Load More Articles
             </button>
@@ -385,63 +380,58 @@ const Blog = () => {
       {/* Article Detail Modal */}
       {showArticleDetail && selectedPost && (
         <>
-          {/* Prevent body scroll */}
           <style jsx global>{`
-            body {
-              overflow: hidden;
-            }
+            body { overflow: hidden; }
           `}</style>
           
           <motion.div 
-            className="fixed inset-0 bg-black/50 backdrop-blur-md z-50 flex items-center justify-center p-6"
+            className="fixed inset-0 bg-[var(--bg-darkest)]/90 backdrop-blur-md z-50 flex items-center justify-center p-6"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setShowArticleDetail(false)}
           >
             <motion.div 
-              className="blog-modal-content bg-white rounded-[3rem] max-w-4xl w-full max-h-[80vh] overflow-hidden shadow-2xl flex flex-col"
-              initial={{ scale: 0.9, opacity: 0 }}
+              className="bg-[var(--bg-card)] border border-[var(--border-mid)] w-full max-w-5xl max-h-[90vh] overflow-hidden flex flex-col"
+              initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
+              exit={{ scale: 0.95, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="relative flex-shrink-0">
+              <div className="relative flex-shrink-0 h-64 md:h-80 border-b border-[var(--border-mid)]">
                 <img 
                   src={selectedPost.image} 
                   alt={selectedPost.title} 
-                  className="w-full h-64 object-cover rounded-t-[3rem]"
+                  className="w-full h-full object-cover grayscale"
                 />
                 <button 
                   onClick={() => setShowArticleDetail(false)}
-                  className="absolute top-6 right-6 w-12 h-12 bg-white/90 backdrop-blur-xl rounded-full flex items-center justify-center text-slate-600 hover:text-cyan-700 transition-all shadow-lg"
+                  className="absolute top-6 right-6 w-12 h-12 bg-[var(--bg-darkest)] border border-[var(--border-primary)] flex items-center justify-center text-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--bg-darkest)] transition-all"
                 >
-                  <ArrowLeft className="w-5 h-5" />
+                  <ArrowLeft className="w-6 h-6" />
                 </button>
               </div>
               
               <div 
-                className="blog-modal-scrollable flex-1 overflow-y-auto p-10 space-y-8"
-                onWheel={(e) => {
-                  e.stopPropagation();
-                }}
+                className="flex-1 overflow-y-auto p-10 md:p-16 space-y-10"
+                onWheel={(e) => e.stopPropagation()}
               >
-                <div className="space-y-4">
-                  <span className="px-4 py-2 bg-cyan-600/20 text-cyan-700 rounded-full text-xs font-black uppercase tracking-widest">
+                <div className="space-y-6">
+                  <span className="badge-event violet">
                     {categories.find(cat => cat.id === selectedPost.category)?.name}
                   </span>
-                  <h1 className="text-4xl md:text-6xl font-black leading-tight text-slate-800">
+                  <h1 className="font-display text-[clamp(32px,5vw,64px)] font-black leading-[1.0] text-[var(--text-ice)] uppercase">
                     {selectedPost.title}
                   </h1>
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-600 to-blue-700 flex items-center justify-center font-black text-white">
+                  <div className="flex items-center gap-6 pt-4">
+                    <div className="w-14 h-14 bg-[var(--bg-darkest)] border border-[var(--border-primary)] flex items-center justify-center font-black text-[var(--primary)] text-2xl">
                       {selectedPost.author.charAt(0)}
                     </div>
                     <div>
-                      <h4 className="font-bold text-slate-800">{selectedPost.author}</h4>
-                      <div className="flex items-center gap-3 text-xs text-slate-600 font-black uppercase tracking-widest">
+                      <h4 className="font-bold text-[var(--text-ice)] text-[16px]">{selectedPost.author}</h4>
+                      <div style={{ fontFamily: 'Chivo Mono' }} className="flex items-center gap-3 text-[12px] font-bold text-[var(--text-muted-c)] uppercase tracking-widest mt-1">
                         <span>{selectedPost.date}</span>
-                        <span className="w-1 h-1 rounded-full bg-cyan-600/50"></span>
+                        <span className="w-1 h-1 rounded-full bg-[var(--primary)]"></span>
                         <span>{selectedPost.readTime}</span>
                       </div>
                     </div>
@@ -452,60 +442,37 @@ const Blog = () => {
                   {selectedPost.tags.map((tag, tagIndex) => (
                     <span 
                       key={tagIndex}
-                      className="px-4 py-2 bg-slate-100 text-slate-600 text-sm font-medium rounded-full hover:bg-cyan-100 hover:text-cyan-700 transition-colors"
+                      style={{ fontFamily: 'Chivo Mono' }}
+                      className="px-4 py-2 bg-[var(--bg-darkest)] border border-[var(--border-mid)] text-[var(--text-muted-c)] text-[12px] font-bold uppercase tracking-widest"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
                 
-                <div className="prose prose-lg max-w-none">
-                  <p className="text-lg text-slate-600 leading-relaxed">
-                    {selectedPost.excerpt}
-                  </p>
-                  <p className="text-lg text-slate-600 leading-relaxed">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-                  </p>
-                  <p className="text-lg text-slate-600 leading-relaxed">
-                    Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                  </p>
-                  <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Key Takeaways</h2>
-                  <ul className="list-disc pl-6 space-y-2 text-slate-600">
+                <div className="prose prose-invert prose-lg max-w-none text-[18px] text-[var(--text-secondary-c)] font-medium leading-relaxed">
+                  <p>{selectedPost.excerpt}</p>
+                  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                  <h2 className="text-[28px] font-black text-[var(--text-ice)] mt-12 mb-6 uppercase">Key Takeaways</h2>
+                  <ul className="list-square pl-6 space-y-3 marker:text-[var(--primary)]">
                     <li>Understanding the fundamental concepts and principles</li>
                     <li>Practical applications in real-world scenarios</li>
                     <li>Future implications and potential developments</li>
-                    <li>Industry best practices and recommendations</li>
                   </ul>
-                  <p className="text-lg text-slate-600 leading-relaxed">
-                    This comprehensive analysis provides valuable insights into the current state and future prospects of this rapidly evolving field. As technology continues to advance at an unprecedented pace, staying informed about these developments becomes increasingly crucial for professionals and enthusiasts alike.
-                  </p>
-                  <p className="text-lg text-slate-600 leading-relaxed">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-                  </p>
-                  <p className="text-lg text-slate-600 leading-relaxed">
-                    Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-                  </p>
-                  <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Additional Content</h2>
-                  <p className="text-lg text-slate-600 leading-relaxed">
-                    This is additional content to test scrolling functionality. When you have long articles like this, the modal should allow smooth scrolling within the content area while keeping the header image and close button fixed at the top.
-                  </p>
-                  <p className="text-lg text-slate-600 leading-relaxed">
-                    The scrolling should be smooth and the scrollbar should be styled to match the overall design aesthetic of the blog page.
-                  </p>
                 </div>
                 
-                <div className="flex items-center justify-between pt-8 border-t border-slate-200 flex-shrink-0">
-                  <div className="flex gap-4">
-                    <button className="px-6 py-3 bg-cyan-600 hover:bg-cyan-700 text-white font-black rounded-xl transition-all hover:scale-105">
+                <div className="flex flex-col sm:flex-row items-center justify-between pt-10 border-t border-[var(--border-mid)] gap-6">
+                  <div className="flex gap-4 w-full sm:w-auto">
+                    <button className="bg-[var(--primary)] text-[var(--bg-darkest)] hover:bg-[var(--accent-gold)] px-8 py-4 text-[14px] font-bold uppercase tracking-widest transition-all w-full sm:w-auto">
                       Share Article
                     </button>
-                    <button className="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-black rounded-xl transition-all hover:scale-105">
+                    <button className="border-2 border-[var(--border-mid)] text-[var(--text-ice)] hover:border-[var(--primary)] px-8 py-4 text-[14px] font-bold uppercase tracking-widest transition-all w-full sm:w-auto">
                       Save for Later
                     </button>
                   </div>
                   <button 
                     onClick={() => setShowArticleDetail(false)}
-                    className="px-6 py-3 bg-slate-200 hover:bg-slate-300 text-slate-800 font-black rounded-xl transition-all hover:scale-105"
+                    className="text-[var(--text-muted-c)] hover:text-[var(--primary)] font-bold uppercase tracking-widest text-[14px] transition-colors"
                   >
                     Close
                   </button>
